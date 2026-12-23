@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>MSG BLAST — Prank Demo</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#151e31;--accent:#35e0a1;--muted:#9ba9bd}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:radial-gradient(circle at top,#1a3150,var(--bg) 55%);color:#f5f7fb;min-height:100vh;overflow-x:hidden}
+main{width:min(920px,100%);margin:auto;padding:26px 16px 60px}.hero{text-align:center;padding:28px 8px 20px}
+.kicker{color:var(--accent);font-weight:800;letter-spacing:3px;font-size:12px}
+h1{font-size:clamp(34px,9vw,62px);line-height:1;margin:12px 0;background:linear-gradient(90deg,#fff,#35e0a1);background-clip:text;color:transparent}
+.sub{color:var(--muted);margin:0 auto;max-width:540px}
+.panel{background:#151e31eF;border:1px solid #34435c;border-radius:22px;padding:20px;box-shadow:0 18px 60px #0006;max-width:560px;margin:18px auto}
+label{display:block;font-size:13px;color:#c4cede;margin:0 0 8px}
+input{width:100%;padding:15px;border-radius:12px;border:1px solid #465570;background:#0c1424;color:white;font-size:18px;outline:none}
+input:focus{border-color:var(--accent)}
+.actions{display:flex;gap:10px;margin-top:12px}
+button{border:0;border-radius:12px;padding:14px 18px;font-weight:800;font-size:15px;cursor:pointer}
+#start{background:var(--accent);color:#062117;flex:1}#stop{background:#303d53;color:white}
+.note{font-size:12px;color:var(--muted);line-height:1.5;margin:12px 2px 0}
+.status{text-align:center;color:var(--accent);font-size:13px;min-height:20px;margin-top:12px}
+.feed{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.feedbox{background:#101a2b;border:1px solid #293953;border-radius:18px;padding:14px;min-height:260px;overflow:hidden}
+.feedbox h2{font-size:16px;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+.msg{background:#202d43;border:1px solid #354762;padding:10px 12px;border-radius:13px;margin:8px 0;font-size:13px;animation:pop .25s ease-out;overflow-wrap:anywhere}
+.msg small{display:block;color:#9eafc6;font-size:10px;margin-top:4px}
+.wa{background:#102b28;border-color:#1e6555}.badge{font-size:10px;color:#071e17;background:var(--accent);padding:3px 7px;border-radius:20px}
+@keyframes pop{from{transform:translateY(-12px);opacity:0}to{transform:translateY(0);opacity:1}}
+.fall{position:fixed;top:-70px;z-index:-1;color:#35e0a155;font-size:22px;animation:fall linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:0}}
+footer{text-align:center;color:#71819a;font-size:11px;margin-top:24px}
+@media(max-width:620px){.feed{grid-template-columns:1fr}.feedbox{min-height:210px}.actions{flex-direction:column}}
+</style>
+</head>
+<body>
+<main>
+ <header class="hero">
+  <div class="kicker">JUST FOR FUN • SIMULATION</div>
+  <h1>MSG BLAST</h1>
+  <p class="sub">एक मजेदार नकली मैसेज और WhatsApp-style notification storm। सब कुछ इसी स्क्रीन पर सिम्युलेट होता है।</p>
+ </header>
+ <section class="panel">
+  <label for="phone">मोबाइल नंबर (सिर्फ डेमो के लिए)</label>
+  <input id="phone" type="tel" inputmode="numeric" maxlength="10" placeholder="10 अंकों का नंबर डालें">
+  <div class="actions">
+   <button id="start">START PRANK</button>
+   <button id="stop" disabled>STOP</button>
+  </div>
+  <div class="status" id="status" aria-live="polite">Demo तैयार है। कोई असली SMS नहीं भेजा जाएगा।</div>
+  <p class="note">नंबर केवल इस पेज पर दिखता है; कहीं भेजा या सेव नहीं होता। यह वेबसाइट असली SMS/WhatsApp संदेश नहीं भेजती और किसी दूसरे व्यक्ति को संपर्क नहीं करती।</p>
+ </section>
+ <section class="feed" aria-label="Simulated messages">
+  <div class="feedbox"><h2>📩 Incoming messages <span class="badge">DEMO</span></h2><div id="sms"></div></div>
+  <div class="feedbox"><h2>WhatsApp-style alerts <span class="badge">FAKE</span></h2><div id="wa"></div></div>
+ </section>
+ <footer>MSG BLAST PRANK DEMO — No real messages, no external requests.</footer>
+</main>
+<script>
+const smsTexts=[
+ "आपके लिए एक नया सरप्राइज़ आया है!",
+ "Breaking: आज आपका दिन शानदार होने वाला है।",
+ "किसी ने आपको याद किया है।",
+ "अरे! इतनी सारी नोटिफिकेशन?",
+ "Prank alert: यह सिर्फ डेमो है।",
+ "आपका हँसना ज़रूरी है — बाकी सब बाद में!"
+];
+const waTexts=[
+ "Hello! एक मजेदार बात बतानी थी।",
+ "आपको 1 नया मजेदार मैसेज मिला।",
+ "😂 यह सिर्फ prank simulation है।",
+ "Typing… बस मज़ाक कर रहे हैं!",
+ "आज का मिशन: मुस्कुराते रहो।"
+];
+const sms=document.getElementById('sms'), wa=document.getElementById('wa');
+const start=document.getElementById('start'), stop=document.getElementById('stop');
+const statusEl=document.getElementById('status'), phone=document.getElementById('phone');
+let timer=null, count=0;
+function addMessage(target,text,isWa){
+ const el=document.createElement('div');el.className='msg'+(isWa?' wa':'');
+ el.textContent=text;
+ const small=document.createElement('small');small.textContent=(isWa?'WhatsApp-style • ':'SMS demo • ')+new Date().toLocaleTimeString();
+ el.appendChild(small);target.prepend(el);
+ while(target.children.length>7)target.lastElementChild.remove();
+}
+function rain(){
+ const e=document.createElement('div');e.className='fall';e.textContent=['✉','●','▣','✦'][Math.floor(Math.random()*4)];
+ e.style.left=Math.random()*100+'vw';e.style.animationDuration=(3+Math.random()*3)+'s';
+ document.body.appendChild(e);setTimeout(()=>e.remove(),6500);
+}
+start.addEventListener('click',()=>{
+ const n=phone.value.replace(/\D/g,'');
+ if(n.length!==10){statusEl.textContent='कृपया डेमो के लिए 10 अंकों का नंबर लिखें।';return;}
+ if(timer)return;
+ count=0;start.disabled=true;stop.disabled=false;
+ statusEl.textContent='Prank simulation चल रहा है — केवल इसी स्क्रीन पर।';
+ timer=setInterval(()=>{
+  addMessage(sms,smsTexts[count%smsTexts.length],false);
+  addMessage(wa,waTexts[count%waTexts.length],true);
+  rain();rain();count++;
+ },650);
+});
+function halt(){if(timer){clearInterval(timer);timer=null;}start.disabled=false;stop.disabled=true;statusEl.textContent='Simulation रोक दिया गया। कोई असली मैसेज नहीं भेजा गया।';}
+stop.addEventListener('click',halt);
+</script>
+</body>
+</html>
